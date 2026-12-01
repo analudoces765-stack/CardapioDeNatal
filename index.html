@@ -34,12 +34,12 @@ body{background:var(--desk);padding:4vw 0;display:flex;flex-direction:column;ali
 .head h2{font-family:'Great Vibes','Cormorant Garamond',cursive;font-size:10.5cqw;font-weight:400;color:var(--red);line-height:1;text-align:center}
 .ttl{padding:2.4cqw 6cqw;text-align:center}
 .head p{font-family:'Playfair Display',Georgia,serif;font-size:2.3cqw;letter-spacing:.04em;font-style:italic;color:var(--green);text-align:center;margin-top:1.2cqw}
-.list{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:3cqw}
-.card{display:flex;gap:4.5cqw;align-items:center;background:transparent;border:0;box-shadow:none;padding:2cqw 3cqw}
+.list{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2.4cqw}
+.card{display:flex;gap:3cqw;align-items:center;background:transparent;border:0;box-shadow:none;padding:1.5cqw 2cqw}
 .card.rev{flex-direction:row-reverse}
-.card img{width:43cqw;aspect-ratio:4/3;object-fit:cover;border-radius:1.4cqw;border:.6cqw solid #fffdf9;outline:.25cqw solid var(--gold);outline-offset:.5cqw;box-shadow:0 1cqw 2.5cqw rgba(0,0,0,.5);flex:none}
+.card img{width:49cqw;aspect-ratio:4/3;object-fit:cover;border-radius:1.4cqw;border:.6cqw solid #fffdf9;outline:.25cqw solid var(--gold);outline-offset:.5cqw;box-shadow:0 1cqw 2.5cqw rgba(0,0,0,.5);flex:none}
 .txt{flex:1}
-.txt h3{font-family:'Playfair Display',Georgia,serif;font-size:3.9cqw;font-weight:700;color:#fbe3a0;line-height:1.05;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.85),0 0 .4cqw rgba(0,0,0,.6)}
+.txt h3{font-family:'Playfair Display',Georgia,serif;font-size:4.2cqw;font-weight:700;color:#fbe3a0;line-height:1.05;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.85),0 0 .4cqw rgba(0,0,0,.6)}
 .txt p{font-size:2.2cqw;line-height:1.45;color:var(--paper);margin:1.2cqw 0 1.6cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.85),0 0 .4cqw rgba(0,0,0,.6)}
 .sizes{display:flex;flex-direction:column;gap:1cqw}
 .s{display:flex;align-items:baseline;gap:1cqw;font-size:2.7cqw;color:var(--paper);text-shadow:0 .2cqw .8cqw rgba(0,0,0,.85),0 0 .4cqw rgba(0,0,0,.6)}
@@ -85,6 +85,14 @@ html.js .card:not(.in) .txt>*{opacity:0;transform:translateY(14px)}
 .snowbox{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2;overflow:hidden;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
 .snowbox canvas{display:block}
 @media print{.snowbox{display:none!important}}
+/* tela de entrada (libera a música) */
+#gate{position:fixed;inset:0;z-index:60;border:0;margin:0;padding:0;cursor:pointer;background:radial-gradient(circle at 50% 40%,#5a1014 0%,#2a0606 70%);display:flex;align-items:center;justify-content:center;text-align:center;color:#fbe3a0}
+#gate.off{display:none}
+#gate .gt{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+#gate .gn{font-family:'Great Vibes','Cormorant Garamond',cursive;font-size:4.2rem;line-height:1}
+#gate .gh{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.1rem;border:1px solid #c9a24a;padding:.7rem 1.4rem;border-radius:2rem;color:#fff8ee}
+#gate:focus-visible{outline:3px solid #c9a24a;outline-offset:-8px}
+@media print{#gate{display:none!important}}
 @page{size:A4;margin:0}
 @media print{:root{padding:0}
 body{background:none;padding:0;gap:0;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -122,11 +130,16 @@ body{background:none;padding:0;gap:0;display:block;-webkit-print-color-adjust:ex
 </section>
 
 <audio id="bgm" src="jingle-bells.mp3" preload="auto"></audio>
+<button type="button" id="gate" aria-label="Abrir o cardápio e tocar a música">
+  <span class="gt"><span class="gn">Feliz Natal</span><span class="gh">Toque para abrir o cardápio</span></span>
+</button>
 <script>
 (function(){
   var a=document.getElementById('bgm'), started=false;
   a.volume=.25;
   function start(){ if(started) return; var p=a.play(); if(p&&p.then){ p.then(function(){started=true;rm();}).catch(function(){}); } }
+  var gate=document.getElementById('gate');
+  gate.addEventListener('click',function(){ a.play().then(function(){started=true;rm();}).catch(function(){}); gate.className='off'; });
   var ev=['pointerdown','mousedown','click','touchstart','touchend','keydown','wheel'];
   function onAny(){ start(); }
   function rm(){ ev.forEach(function(n){document.removeEventListener(n,onAny,true);}); window.removeEventListener('scroll',onAny,true); }
